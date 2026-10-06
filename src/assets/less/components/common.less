@@ -1,0 +1,119 @@
+@import './variable.less';
+
+.tableForm {
+  background: #fff;
+  .ant-row-start {
+    margin-bottom: 16px;
+    padding: 24px;
+    padding-bottom: 0;
+  }
+}
+
+.decorateSteps .ant-steps-horizontal:not(.ant-steps-label-vertical) .ant-steps-item-description {
+  max-width: 160px;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.font-default {
+  color: @primary-color;
+}
+
+// 字体
+.small {
+  font-size: @fontSizeBase * 1.2;
+}
+.normal {
+  font-size: @fontSizeBase * 1.4;
+}
+.big {
+  font-size: @fontSizeBase * 1.6;
+}
+.x-big {
+  font-size: @fontSizeBase * 1.8;
+}
+.font-red {
+  color: @errorColor;
+}
+
+// 文本
+.tc {
+  text-align: center;
+}
+.tr {
+  text-align: right;
+}
+.tl {
+  text-align: left !important;
+}
+
+// 边框
+.border {
+  .border();
+}
+
+.borderT {
+  .borderTop();
+}
+
+.borderR {
+  .borderRight();
+}
+
+.borderB {
+  .borderBottom();
+}
+
+.borderL {
+  .borderLeft();
+}
+
+// 布局
+.between {
+  .flexBetween();
+}
+
+.fleft {
+  .flexLeft();
+}
+
+.center {
+  .center();
+}
+
+.ml {
+  margin-left: @space;
+}
+
+.mr {
+  margin-right: @space;
+}
+
+.mt {
+  margin-top: @space !important;
+}
+
+.mb {
+  margin-bottom: @space;
+}
+.flexcenter {
+  display: flex !important;
+  align-items: center;
+}
+.flexWrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+.red {
+  color: #e70707;
+}
+.font-gray {
+  color: #999;
+}
+.ptr {
+  position: absolute;
+  top: @space;
+  right: @space;
+}

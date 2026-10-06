@@ -1,0 +1,44 @@
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1890ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#096dd9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Store Building Icon -->
+  <g transform="translate(5, 5)">
+    <!-- Building Base -->
+    <rect x="0" y="15" width="25" height="20" fill="url(#primaryGradient)" rx="2"/>
+    
+    <!-- Store Front -->
+    <rect x="2" y="17" width="21" height="8" fill="#ffffff" rx="1"/>
+    
+    <!-- Door -->
+    <rect x="10" y="25" width="5" height="10" fill="#8c8c8c" rx="1"/>
+    <circle cx="13" cy="29" r="0.5" fill="#ffffff"/>
+    
+    <!-- Windows -->
+    <rect x="4" y="19" width="4" height="4" fill="#69c0ff" rx="0.5"/>
+    <rect x="17" y="19" width="4" height="4" fill="#69c0ff" rx="0.5"/>
+    
+    <!-- Roof -->
+    <polygon points="-2,15 12.5,8 27,15" fill="#ff7875"/>
+  </g>
+  
+  <!-- Construction Tools -->
+  <g transform="translate(32, 12)">
+    <!-- Hammer -->
+    <rect x="0" y="8" width="1.5" height="12" fill="#8c8c8c" rx="0.5"/>
+    <rect x="-2" y="6" width="5.5" height="4" fill="#595959" rx="1"/>
+    
+    <!-- Wrench -->
+    <g transform="rotate(30)">
+      <rect x="5" y="-0.5" width="8" height="1.5" fill="#8c8c8c" rx="0.5"/>
+      <rect x="12" y="-1.5" width="2" height="3.5" fill="#8c8c8c" rx="0.5"/>
+    </g>
+  </g>
+  
+  <!-- Text -->
+  <text x="45" y="25" fill="#1890ff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">装修业务平台</text>
+</svg>

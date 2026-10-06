@@ -1,0 +1,100 @@
+[33mcommit d4e83206d30f86b9a80d16cbd9878ccc4636a925[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: houqiao <15558134905@163.com>
+Date:   Mon Apr 15 09:05:39 2024 +0800
+
+    upd: yh
+
+[1mdiff --git a/.project b/.project[m
+[1mnew file mode 100644[m
+[1mindex 0000000..fe9de16[m
+[1m--- /dev/null[m
+[1m+++ b/.project[m
+[36m@@ -0,0 +1,17 @@[m
+[32m+[m[32m<?xml version="1.0" encoding="UTF-8"?>[m
+[32m+[m[32m<projectDescription>[m
+[32m+[m	[32m<name>do-food-pc</name>[m
+[32m+[m	[32m<comment></comment>[m
+[32m+[m	[32m<projects>[m
+[32m+[m	[32m</projects>[m
+[32m+[m	[32m<buildSpec>[m
+[32m+[m		[32m<buildCommand>[m
+[32m+[m			[32m<name>org.eclipse.wst.validation.validationbuilder</name>[m
+[32m+[m			[32m<arguments>[m
+[32m+[m			[32m</arguments>[m
+[32m+[m		[32m</buildCommand>[m
+[32m+[m	[32m</buildSpec>[m
+[32m+[m	[32m<natures>[m
+[32m+[m		[32m<nature>org.eclipse.wst.jsdt.core.jsNature</nature>[m
+[32m+[m	[32m</natures>[m
+[32m+[m[32m</projectDescription>[m
+[1mdiff --git a/.settings/.jsdtscope b/.settings/.jsdtscope[m
+[1mnew file mode 100644[m
+[1mindex 0000000..cca691f[m
+[1m--- /dev/null[m
+[1m+++ b/.settings/.jsdtscope[m
+[36m@@ -0,0 +1,7 @@[m
+[32m+[m[32m<?xml version="1.0" encoding="UTF-8"?>[m
+[32m+[m[32m<classpath>[m
+[32m+[m	[32m<classpathentry kind="con" path="org.eclipse.wst.jsdt.launching.JRE_CONTAINER"/>[m
+[32m+[m	[32m<classpathentry kind="con" path="org.eclipse.wst.jsdt.launching.baseBrowserLibrary"/>[m
+[32m+[m	[32m<classpathentry kind="src" path=""/>[m
+[32m+[m	[32m<classpathentry kind="output" path=""/>[m
+[32m+[m[32m</classpath>[m
+[1mdiff --git a/.settings/org.eclipse.wst.jsdt.ui.superType.container b/.settings/org.eclipse.wst.jsdt.ui.superType.container[m
+[1mnew file mode 100644[m
+[1mindex 0000000..49c8cd4[m
+[1m--- /dev/null[m
+[1m+++ b/.settings/org.eclipse.wst.jsdt.ui.superType.container[m
+[36m@@ -0,0 +1 @@[m
+[32m+[m[32morg.eclipse.wst.jsdt.launching.JRE_CONTAINER[m
+\ No newline at end of file[m
+[1mdiff --git a/.settings/org.eclipse.wst.jsdt.ui.superType.name b/.settings/org.eclipse.wst.jsdt.ui.superType.name[m
+[1mnew file mode 100644[m
+[1mindex 0000000..11006e2[m
+[1m--- /dev/null[m
+[1m+++ b/.settings/org.eclipse.wst.jsdt.ui.superType.name[m
+[36m@@ -0,0 +1 @@[m
+[32m+[m[32mGlobal[m
+\ No newline at end of file[m
+[1mdiff --git a/src/components/DetailModal.tsx b/src/components/DetailModal.tsx[m
+[1mnew file mode 100644[m
+[1mindex 0000000..e6705e9[m
+[1m--- /dev/null[m
+[1m+++ b/src/components/DetailModal.tsx[m
+[36m@@ -0,0 +1,17 @@[m
+[32m+[m[32mimport React from 'react';[m
+[32m+[m[32mimport { Modal } from 'antd';[m
+[32m+[m
+[32m+[m[32mexport type ExpressProps = {[m
+[32m+[m[32m  isShow: boolean;[m
+[32m+[m[32m  onHide: any;[m
+[32m+[m[32m  item: any;[m
+[32m+[m[32m};[m
+[32m+[m[32mconst detail: React.FC<ExpressProps> = (props) => {[m
+[32m+[m[32m  const { isShow, onHide, item } = props;[m
+[32m+[m[32m  return ([m
+[32m+[m[32m    <Modal visible={isShow} onCancel={onHide}>[m
+[32m+[m[32m      <div>{item.vip}</div>[m
+[32m+[m[32m    </Modal>[m
+[32m+[m[32m  );[m
+[32m+[m[32m};[m
+[32m+[m[32mexport default detail;[m
+[1mdiff --git a/src/pages/food/banquet/data/xiaoWan.ts b/src/pages/food/banquet/data/xiaoWan.ts[m
+[1mindex 3525fde..3fef50f 100644[m
+[1m--- a/src/pages/food/banquet/data/xiaoWan.ts[m
+[1m+++ b/src/pages/food/banquet/data/xiaoWan.ts[m
+[36m@@ -1,6 +1,11 @@[m
+[31m-export const data1 = [[m
+[31m-  {[m
+[31m-    title: '凉拌牛肉',[m
+[32m+[m[32mtype listType = {[m
+[32m+[m[32m  title: string;[m
+[32m+[m[32m  desc: string;[m
+[32m+[m[32m  id: string;[m
+[32m+[m[32m};[m
+[32m+[m[32mexport const data1: listType[] = [[m
+[32m+[m[32m  {[m
+[32m+[m[32m    title: '大席小炒',[m
+     desc: '开心',[m
+     id: '0',[m
+   },[m
