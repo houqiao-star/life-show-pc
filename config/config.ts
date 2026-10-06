@@ -18,7 +18,8 @@ export default defineConfig({
     hmr: true,
   },
   history: {
-    type: 'browser',
+    // 使用 hash 路由，静态部署刷新任意页面时都只请求 index.html，避免服务器返回 404。
+    type: 'hash',
   },
   define: {
     REACT_APP_ENV: REACT_APP_ENV || false,

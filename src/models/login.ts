@@ -1,4 +1,5 @@
 import type { Reducer, Effect } from 'umi';
+import { history } from 'umi';
 
 import { accountLogin, logout as logoutRequest, addLoginLog } from '@/services/login';
 import { setAuthority } from '@/utils/authority';
@@ -65,12 +66,11 @@ const Model: LoginModelType = {
               redirect = redirect.substr(redirect.indexOf('#') + 1);
             }
           } else {
-            window.location.href = '/';
+            history.replace('/');
             return;
           }
         }
-        window.location.href = redirect || '/';
-        // history.replace(redirect || '/');
+        history.replace(redirect || '/');
       }
     },
 
@@ -83,9 +83,9 @@ const Model: LoginModelType = {
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
       // Note: There may be security issues, please note
-      if (window.location.pathname !== '/user/login') {
+      if (history.location.pathname !== '/user/login') {
         // 重置当前项目缓存
-        window.location.href = `/user/login?redirect=${window.location.href}`;
+        history.replace(`/user/login?redirect=${encodeURIComponent(window.location.href)}`);
       }
     },
   },

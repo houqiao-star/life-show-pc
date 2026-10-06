@@ -60,14 +60,7 @@ const UserLayout: React.FC<UserLayoutProps> = (props) => {
           <div className={styles.content}>
             <div className={styles.top}>
               <div className={styles.header}>
-                <a
-                  href="/user/login"
-                  className={styles.brand}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.location.href = '/user/login';
-                  }}
-                />
+                <Link to="/user/login" className={styles.brand} />
                 <img alt="logo" className={styles.logo} src={logo} />
                 <div className={styles.brandText}>
                   <div className={styles.title}>{brandTitle}</div>
