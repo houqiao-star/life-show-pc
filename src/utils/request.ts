@@ -6,6 +6,11 @@ import qs from 'qs';
 
 type errorType = Response & { code: number; message: string };
 
+const API_PREFIX =
+  REACT_APP_ENV === 'production'
+    ? 'https://nodejs1-1-egtv.onrender.com/api'
+    : '/api';
+
 const codeMessage: Record<number, string> = {
   200: '服务器成功返回请求的数据。',
   201: '新建或修改数据成功。',
@@ -75,9 +80,10 @@ const request = extend({
     return qs.stringify(params, { arrayFormat: 'repeat' });
   },
   getResponse: true,
-  prefix: '/api',
+  prefix: API_PREFIX,
   // errorHandler, // 默认错误处理
-  credentials: 'include', // 默认请求是否带上cookie
+  // 正式环境跨域直连 API，身份凭证通过 Authorization 传递，不携带 Cookie。
+  credentials: REACT_APP_ENV === 'production' ? 'omit' : 'include',
 });
 request.interceptors.request.use((url, options) => {
   if (options.data && options.data.pageSize) {
