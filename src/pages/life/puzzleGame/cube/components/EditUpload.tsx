@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, Form, Upload, Image } from 'antd';
 import type { UploadProps } from 'antd';
 import { PlusOutlined, LoadingOutlined } from '@ant-design/icons';
+import { API_PREFIX } from '@/utils/api';
 
 const FormItem = Form.Item;
 export type modalType = {
@@ -64,12 +65,12 @@ const Compoment: React.FC = (props: any) => {
           <Upload
             showUploadList={false}
             name="image"
-            action="/api/upload_test"
+            action={`${API_PREFIX}/upload_test`}
             onPreview={handlePreview}
             onChange={handleChange}
           >
             <button style={{ border: 0, background: 'none' }} type="button">
-              {loading ? <LoadingOutlined></LoadingOutlined> : <PlusOutlined />}
+              {loading ? <LoadingOutlined /> : <PlusOutlined />}
               <div style={{ marginTop: 8 }}>Upload</div>
             </button>
           </Upload>
@@ -79,10 +80,10 @@ const Compoment: React.FC = (props: any) => {
           <Upload
             showUploadList={false}
             name="image"
-            action="/api/upload_cube"
+            action={`${API_PREFIX}/upload_cube`}
             onChange={handleCubeChange}
             beforeUpload={beforeUploadCube}
-          ></Upload>
+          />
         </FormItem>
       </Form>
     </Modal>

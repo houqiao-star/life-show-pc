@@ -1,4 +1,5 @@
 import { parse } from 'querystring';
+import { API_ORIGIN } from '@/utils/api';
 import type { RcFile } from 'antd/es/upload/interface';
 
 const reg =
@@ -45,8 +46,8 @@ export const isWebpOrSvgEnd = (src: string) => {
   return /(.webp|.svg)$/.test(src);
 };
 
-export const uploadImageUrl = '/api/jingtian-decoration-api/common/file/upload/IMAGE';
-export const uploadFileUrl = '/api/jingtian-decoration-api/common/file/upload/FILE';
+export const uploadImageUrl = `${API_ORIGIN}/api/jingtian-decoration-api/common/file/upload/IMAGE`;
+export const uploadFileUrl = `${API_ORIGIN}/api/jingtian-decoration-api/common/file/upload/FILE`;
 const resolvedEnv =
   (typeof REACT_APP_ENV !== 'undefined' && REACT_APP_ENV) || process.env.REACT_APP_ENV || 'dev';
 export const downloadPrefix =

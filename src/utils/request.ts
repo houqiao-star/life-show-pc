@@ -3,13 +3,9 @@ import { extend } from 'umi-request';
 import { notification } from 'antd';
 import { history } from 'umi';
 import qs from 'qs';
+import { API_PREFIX } from '@/utils/api';
 
 type errorType = Response & { code: number; message: string };
-
-const API_PREFIX =
-  REACT_APP_ENV === 'production'
-    ? 'https://nodejs1-1-egtv.onrender.com/api'
-    : '/api';
 
 const codeMessage: Record<number, string> = {
   200: '服务器成功返回请求的数据。',
